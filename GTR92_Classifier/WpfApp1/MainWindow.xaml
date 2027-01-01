@@ -1,0 +1,230 @@
+﻿<Window x:Class="GTR92_Classifier.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Classification des sols - GTR 92"
+        Height="750" Width="1050"
+        MinHeight="600" MinWidth="750"
+        WindowStartupLocation="CenterScreen"
+        Background="#F3F5F9">
+
+    <Window.Resources>
+
+        <Style TargetType="TextBox">
+            <Setter Property="Height" Value="38"/>
+            <Setter Property="Padding" Value="10,5"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="BorderBrush" Value="#D9DFEA"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="0,5,0,12"/>
+        </Style>
+
+        <Style TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#344054"/>
+            <Setter Property="FontSize" Value="13"/>
+        </Style>
+
+    </Window.Resources>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+
+        <Grid Margin="30">
+
+            <StackPanel>
+
+                <!-- EN-TETE -->
+
+                <TextBlock Text="GTR 92"
+                           FontSize="30"
+                           FontWeight="Bold"
+                           Foreground="#173B70"/>
+
+                <TextBlock Text="Application de classification des sols"
+                           FontSize="15"
+                           Foreground="#667085"
+                           Margin="0,5,0,25"/>
+
+
+                <!-- 01 - PARAMETRES GRANULOMETRIQUES -->
+
+                <Border Background="White"
+                        CornerRadius="12"
+                        Padding="22"
+                        Margin="0,0,0,18">
+
+                    <StackPanel>
+
+                        <TextBlock Text="01 - Paramètres granulométriques"
+                                   FontSize="18"
+                                   FontWeight="Bold"
+                                   Foreground="#173B70"
+                                   Margin="0,0,0,18"/>
+
+                        <UniformGrid Columns="2">
+
+                            <StackPanel Margin="8">
+                                <TextBlock Text="Dmax (mm)"/>
+                                <TextBox x:Name="txtDmax"/>
+                            </StackPanel>
+
+                            <StackPanel Margin="8">
+                                <TextBlock Text="Passant à 80 µm (%)"/>
+                                <TextBox x:Name="txtP80"/>
+                            </StackPanel>
+
+                            <StackPanel Margin="8">
+                                <TextBlock Text="Passant à 2 mm (%)"/>
+                                <TextBox x:Name="txtP2"/>
+                            </StackPanel>
+
+                            <StackPanel Margin="8">
+                                <TextBlock Text="Passant à 20 mm (%)"/>
+                                <TextBox x:Name="txtP20"/>
+                            </StackPanel>
+
+                        </UniformGrid>
+
+                    </StackPanel>
+
+                </Border>
+
+
+                <!-- 02 - PARAMETRES PHYSIQUES -->
+
+                <Border Background="White"
+                        CornerRadius="12"
+                        Padding="22"
+                        Margin="0,0,0,18">
+
+                    <StackPanel>
+
+                        <TextBlock Text="02 - Paramètres physiques"
+                                   FontSize="18"
+                                   FontWeight="Bold"
+                                   Foreground="#173B70"
+                                   Margin="0,0,0,18"/>
+
+                        <UniformGrid Columns="2">
+
+                            <StackPanel Margin="8">
+                                <TextBlock Text="Valeur au bleu VBS"/>
+                                <TextBox x:Name="txtVBS"/>
+                            </StackPanel>
+
+                            <StackPanel Margin="8">
+                                <TextBlock Text="Indice de plasticité IP"/>
+                                <TextBox x:Name="txtIP"/>
+                            </StackPanel>
+
+                            <StackPanel Margin="8">
+                                <TextBlock Text="Teneur en eau naturelle Wn (%)"/>
+                                <TextBox x:Name="txtWn"/>
+                            </StackPanel>
+
+                            <StackPanel Margin="8">
+                                <TextBlock Text="Teneur en eau OPN (%)"/>
+                                <TextBox x:Name="txtWopn"/>
+                            </StackPanel>
+
+                        </UniformGrid>
+
+                    </StackPanel>
+
+                </Border>
+
+
+                <!-- 03 - ESSAIS COMPLEMENTAIRES -->
+
+                <Border Background="White"
+                        CornerRadius="12"
+                        Padding="22"
+                        Margin="0,0,0,18">
+
+                    <StackPanel>
+
+                        <TextBlock Text="03 - Essais complémentaires"
+                                   FontSize="18"
+                                   FontWeight="Bold"
+                                   Foreground="#173B70"
+                                   Margin="0,0,0,18"/>
+
+                        <UniformGrid Columns="2">
+
+                            <StackPanel Margin="8">
+                                <TextBlock Text="IPI"/>
+                                <TextBox x:Name="txtIPI"/>
+                            </StackPanel>
+
+                            <StackPanel Margin="8">
+                                <TextBlock Text="Ic"/>
+                                <TextBox x:Name="txtIc"/>
+                            </StackPanel>
+
+                            <StackPanel Margin="8">
+                                <TextBlock Text="FS"/>
+                                <TextBox x:Name="txtFS"/>
+                            </StackPanel>
+
+                            <StackPanel Margin="8">
+                                <TextBlock Text="LA"/>
+                                <TextBox x:Name="txtLA"/>
+                            </StackPanel>
+
+                            <StackPanel Margin="8">
+                                <TextBlock Text="MDE"/>
+                                <TextBox x:Name="txtMDE"/>
+                            </StackPanel>
+
+                        </UniformGrid>
+
+                    </StackPanel>
+
+                </Border>
+
+
+                <!-- BOUTON CLASSIFICATION -->
+
+                <Button Content="CLASSIFIER LE SOL"
+                        Height="48"
+                        FontSize="15"
+                        FontWeight="Bold"
+                        Foreground="White"
+                        Background="#2164B5"
+                        BorderThickness="0"
+                        Cursor="Hand"
+                        Click="BtnClassifier_Click"/>
+
+
+                <!-- RESULTAT -->
+
+                <Border Background="White"
+                        CornerRadius="12"
+                        Padding="22"
+                        Margin="0,18,0,0">
+
+                    <StackPanel>
+
+                        <TextBlock Text="Résultat de classification"
+                                   FontSize="18"
+                                   FontWeight="Bold"
+                                   Foreground="#173B70"/>
+
+                        <TextBlock x:Name="txtResultat"
+                                   Text="En attente des données..."
+                                   FontSize="15"
+                                   Foreground="#667085"
+                                   Margin="0,15,0,0"
+                                   TextWrapping="Wrap"/>
+
+                    </StackPanel>
+
+                </Border>
+
+            </StackPanel>
+
+        </Grid>
+
+    </ScrollViewer>
+
+</Window>
